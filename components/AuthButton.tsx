@@ -4,9 +4,13 @@
 import { supabase } from "@/lib/supabaseClient";
 
 export default function AuthButton({ user }: any) {
+
+    const redirectUrl = process.env.NEXT_PUBLIC_APP_URL;
+
     const signIn = async () => {
         await supabase.auth.signInWithOAuth({
             provider: "google",
+            options: { redirectTo: redirectUrl }
         });
     };
 
