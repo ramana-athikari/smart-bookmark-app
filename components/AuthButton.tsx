@@ -23,7 +23,6 @@ export default function AuthButton({ user }: any) {
         return (
             <div className="flex items-center gap-4 bg-gray-100 p-4 rounded-lg shadow">
 
-                {/* User Info */}
                 <div className="flex flex-col">
                     <span className="font-semibold">
                         {user.user_metadata?.full_name || "User"}
@@ -33,7 +32,6 @@ export default function AuthButton({ user }: any) {
                     </span> */}
                 </div>
 
-                {/* Logout Button */}
                 <button
                     onClick={signOut}
                     className="ml-auto bg-red-500 text-white px-3 py-1.5 rounded-md hover:bg-red-600 transition text-sm"

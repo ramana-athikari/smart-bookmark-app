@@ -36,10 +36,11 @@ export default function BookmarkForm({ user, refresh }: any) {
     };
 
     return (
-        <div className="flex gap-2 mb-4">
+        <div className="flex flex-col sm:flex-row gap-2 mb-4">
             <div className="flex-1 flex flex-col">
                 <input
-                    className={`border p-2 rounded ${errors.title ? "border-red-500" : "border-gray-300"}`}
+                    className={`border p-2 rounded ${errors.title ? "border-red-500" : "border-gray-300"
+                        }`}
                     placeholder="Title"
                     value={title}
                     onChange={(e) => {
@@ -47,16 +48,15 @@ export default function BookmarkForm({ user, refresh }: any) {
                         if (errors.title) setErrors({ ...errors, title: undefined });
                     }}
                 />
-
                 {errors.title && (
-                    <p className="text-red-500 text-sm mt-1"> {errors.title} </p>
+                    <p className="text-red-500 text-sm mt-1">{errors.title}</p>
                 )}
-
             </div>
 
             <div className="flex-1 flex flex-col">
                 <input
-                    className={`border p-2 rounded ${errors.url ? "border-red-500" : "border-gray-300"}`}
+                    className={`border p-2 rounded ${errors.url ? "border-red-500" : "border-gray-300"
+                        }`}
                     placeholder="URL"
                     value={url}
                     onChange={(e) => {
@@ -64,21 +64,20 @@ export default function BookmarkForm({ user, refresh }: any) {
                         if (errors.url) setErrors({ ...errors, url: undefined });
                     }}
                 />
-
                 {errors.url && (
-                    <p className="text-red-500 text-sm mt-1"> {errors.url} </p>
+                    <p className="text-red-500 text-sm mt-1">{errors.url}</p>
                 )}
-
             </div>
 
-            <div>
+            <div className="flex-shrink-0">
                 <button
                     onClick={addBookmark}
-                    className="bg-green-500 text-white px-4 py-2 rounded"
+                    className="bg-green-500 text-white px-4 py-2 rounded w-full sm:w-auto"
                 >
                     Add
                 </button>
             </div>
         </div>
     );
+
 }

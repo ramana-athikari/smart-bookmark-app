@@ -116,7 +116,7 @@ export default function Home() {
           event: "*",
           schema: "public",
           table: "bookmarks",
-          filter: `user_id=eq.${userId}`, // 🔥 important: only this user's data
+          filter: `user_id=eq.${userId}`, // important: only this user's data
         },
         (payload) => {
           console.log("Realtime event:", payload);
@@ -145,20 +145,26 @@ export default function Home() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="flex justify-between mb-6">
-        <h1 className="text-2xl font-bold">Smart Bookmark App</h1>
-        <AuthButton user={user} />
-      </div>
-
-      {user ? (
-        <>
-          <BookmarkForm user={user} refresh={fetchBookmarks} />
-          <BookmarkList bookmarks={bookmarks} refresh={fetchBookmarks} />
-        </>
-      ) : (
-        <p className="text-center py-40">Please login to manage bookmarks</p>
-      )}
+  <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+      <h1 className="text-2xl sm:text-3xl font-bold text-center sm:text-left">
+        Smart Bookmark App
+      </h1>
+      <AuthButton user={user} />
     </div>
-  );
+
+    {user ? (
+      <div className="flex flex-col gap-6">
+        <BookmarkForm user={user} refresh={fetchBookmarks} />
+
+        <BookmarkList bookmarks={bookmarks} refresh={fetchBookmarks} />
+      </div>
+    ) : (
+      <p className="text-center py-40 text-gray-600">
+        Please login to manage bookmarks
+      </p>
+    )}
+  </div>
+);
+
 }
